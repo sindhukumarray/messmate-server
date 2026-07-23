@@ -67,7 +67,16 @@ function handleMessRoutes(req, res) {
 
         // Extract ID from URL
         const id = parseInt(url.split("/")[2]);
+         // Check if ID is a valid number
+            if (isNaN(id)) {
+            res.writeHead(400, {
+            "Content-Type": "application/json"
+            });
 
+            return res.end(JSON.stringify({
+        message: "Invalid mess ID"
+    }));
+}
         fs.readFile(dataPath, (err, data) => {
 
             if (err) {
@@ -115,7 +124,7 @@ function handleMessRoutes(req, res) {
     }
 
     // Invalid Route
-    
+
     else {
 
         res.writeHead(404, {
